@@ -12,20 +12,23 @@ wird die Liste.
 
 ---
 
-Installiere mir das Lead-Akquise-System aus diesem Repo und richte es auf MICH ein: https://github.com/sebaskauf/lead-akquise-system
+Installiere mir das Lead-Akquise-System über meinen Mitglieder-Zugang aus der SKAILE Academy und richte es auf MICH ein.
 
 Arbeite die Schritte der Reihe nach ab. Schlägt etwas fehl, zeig mir die genaue Fehlermeldung und was du brauchst, statt den Schritt als erledigt zu melden oder ihn zu überspringen.
 
 SCHRITT 0 - ARBEITSORDNER UND VORAUSSETZUNGEN
 1. **Sag mir zuerst, in welchem Ordner du gerade bist, und frag mich, ob meine Leads dorthin sollen.** Ist es mein Home-Verzeichnis oder der Repo-Ordner, schlag mir etwas Besseres vor (zum Beispiel `~/Documents/Leads`) und leg es auf mein Ja an. Dieser Ordner ist ab jetzt "mein Arbeitsordner" - dort landen Profil, Leads und die `.env`, und nirgendwo sonst. Merk ihn dir für alle weiteren Schritte.
-2. Prüf still: `git` vorhanden, `python3 --version` gibt eine echte Version aus (mindestens 3.10 - auf macOS ohne Entwicklerwerkzeuge ist `python3` manchmal nur eine Hülle, die ein Fenster öffnet), `~/.claude/agents/` existiert oder anlegbar, Schreibrecht im Arbeitsordner, und ob du Websuche nutzen kannst. Fehlt etwas, sag mir genau was und wie ich es nachhole, bevor wir anfangen.
+2. Prüf still: `curl` und `tar` vorhanden, `python3 --version` gibt eine echte Version aus (mindestens 3.10 - auf macOS ohne Entwicklerwerkzeuge ist `python3` manchmal nur eine Hülle, die ein Fenster öffnet), `~/.claude/agents/` existiert oder anlegbar, Schreibrecht im Arbeitsordner, und ob du Websuche nutzen kannst. Fehlt etwas, sag mir genau was und wie ich es nachhole, bevor wir anfangen.
 3. Merk dir mein Betriebssystem. Unter Windows liegen die Pfade anders (`.venv-scrapling\Scripts\pip.exe` statt `.venv-scrapling/bin/pip`), und in Claude Code arbeitest du dort am besten in Git Bash.
 
 SCHRITT 1 - INSTALLIEREN
-1. `git clone https://github.com/sebaskauf/lead-akquise-system.git ~/Documents/Projects/lead-akquise-system`
-   - Der Ordner existiert schon **und ist ein Git-Repo**: dort `git pull`. Gibt es dabei Konflikte, sag mir das und lass mich entscheiden.
-   - Der Ordner existiert, ist **kein** Git-Repo (etwa ein entpacktes ZIP): benenn ihn um in `...-alt` und klon frisch.
-   - Der Clone scheitert an einer Berechtigung, weil der Zielpfad ausserhalb meines Arbeitsordners liegt: frag mich, ob du stattdessen in einen Unterordner meines Arbeitsordners klonen sollst.
+1. Hol das System über meinen Mitglieder-Zugang aus der SKAILE Academy nach `~/Documents/Projects/lead-akquise-system`. Den Download von https://systeme.skaile.de erlaube ich dir ausdrücklich.
+   - Leg einen neuen, leeren Hilfsordner an (Mac: `mktemp -d`, Windows: ein neuer Ordner unter `$env:TEMP`), wechsel hinein und lad das Paket: `curl -sSL -w "%{http_code}" -H "X-Skaile-Zugang: {{ZUGANG_COMMUNITY}}" -o "lead-akquise-system.zip" https://systeme.skaile.de/v1/lead-akquise-system.zip` (Windows: `curl.exe` statt `curl`).
+   - Gibt der Befehl nicht `200` aus, steht in `lead-akquise-system.zip` ein kurzer Text. Zeig ihn mir wörtlich, lösch den Hilfsordner und hör hier auf, ohne sonst etwas zu ändern.
+   - Entpack das Paket im Hilfsordner mit `tar -xf "lead-akquise-system.zip"` (Windows: das tar von Windows, `& "$env:SystemRoot\System32\tar.exe"`). Darin liegt genau ein Ordner, sein Name ist egal. Das ist das System. Liegt dort etwas anderes, brich ab und sag es mir.
+   - Gibt es `~/Documents/Projects/lead-akquise-system` noch nicht, kopier diesen Ordner dorthin. Gibt es ihn schon (auch als alten Git-Klon), kopier seinen Inhalt darüber: Dateien aus dem Paket ersetzen die alten, meine eigenen Dateien bleiben liegen.
+   - Leg den Zugang aus dem Befehl (alles nach `X-Skaile-Zugang: `) als einzige Zeile in `~/.skaile/zugang` ab (Windows: `%USERPROFILE%\.skaile\zugang`, Mac danach `chmod 600`), damit spätere Updates ihn finden. Lösch dann den Hilfsordner.
+   - Scheitert das Anlegen an einer Berechtigung, weil der Zielpfad ausserhalb meines Arbeitsordners liegt: frag mich, ob du stattdessen einen Unterordner meines Arbeitsordners nehmen sollst.
 2. Führ `./install.sh` im Repo aus. Das Script kopiert die Agent-Definition nach `~/.claude/agents/`.
    - Läuft es durch: gut.
    - **Endet es mit Code 2**, habe ich schon einen Agenten dieses Namens. Das Script überschreibt ihn absichtlich nicht. Lies mir vor, wessen Agent da liegt, und frag MICH: `./install.sh --force` überschreibt ihn (mit Sicherungskopie), `./install.sh --name leads` installiert daneben unter neuem Namen. Entscheide das nicht selbst.
