@@ -62,10 +62,11 @@ Die wichtigste Frage ist die nach gutem und schlechtem Lead. Hak dort nach, bis 
 Schreib die Antworten als `akquise-profil.md` in meinen Arbeitsordner. **Sichere dabei laufend:** Schreib nach jedem größeren Abschnitt weg, was du schon weißt, mit `setup: unvollständig` im Frontmatter. Erst am Ende wird daraus `setup: fertig`. Werde ich unterbrochen, machst du beim nächsten Mal dort weiter, statt von vorn zu fragen.
 
 SCHRITT 6 - WOHIN DIE LEADS SOLLEN
-Frag mich, ob ich das **Agentic OS** nutze (das Obsidian-Cockpit aus der Academy).
+Die Leads kommen in `leads/` in meinem Arbeitsordner, je Firma eine Markdown-Datei. Frag mich dazu nichts, es gibt nur diesen einen Ort. Zusätzlich schreibst du nach jedem Lauf eine `leads.csv`, die ich direkt in Excel oder Numbers öffnen kann - mit Semikolon als Trennzeichen und BOM am Anfang, sonst zerlegt Excel die Umlaute. Spalten in dieser Reihenfolge: Firma, Was sie machen, Ort, Adresse, Branche, Mitarbeiter, Ansprechpartner, Position, Telefon, Mail, Website, LinkedIn, Status, Score, Follow-up, Quelle, Signale.
 
-- **Ich sage nein:** Die Leads kommen in `leads/` in meinem Arbeitsordner, je Firma eine Markdown-Datei. Zusätzlich schreibst du nach jedem Lauf eine `leads.csv`, die ich direkt in Excel oder Numbers öffnen kann - mit Semikolon als Trennzeichen und BOM am Anfang, sonst zerlegt Excel die Umlaute. Spalten in dieser Reihenfolge: Firma, Was sie machen, Ort, Adresse, Branche, Mitarbeiter, Ansprechpartner, Position, Telefon, Mail, Website, LinkedIn, Status, Score, Follow-up, Quelle, Signale.
-- **Ich sage ja:** Die Leads kommen nach `~/.skaile/data/leads/<kampagne>/`, ein Ordner je Suchauftrag, benannt nach Branche und Region. Leg dort auch eine `_kampagne.md` mit `name:` an, das ist die Beschriftung im Cockpit. Die `leads.csv` schreibst du trotzdem, sie kostet nichts.
+Ist mein Arbeitsordner ein Obsidian-Vault (direkt darin liegt ein Ordner `.obsidian`), zum Beispiel weil ich in der Kommandozentrale (Agentic OS) arbeite: Kopier `vorlagen/Leads.base` aus dem Repo nach `leads/Leads.base`, wenn dort noch keine liegt. Dann sehe ich meine Leads in Obsidian als Tabelle mit Status und Follow-up. Am Agentic-OS-Plugin änderst du nichts, einen eigenen LEADS-Reiter gibt es nicht.
+
+Gibt es schon eine `LEAD-SETUP.md` mit einem anderen Ausgabeort (zum Beispiel `~/.skaile/data/leads/` vom alten LEADS-Reiter), lass ihn stehen und sag es mir in einem Satz.
 
 Halt das Ergebnis in `LEAD-SETUP.md` fest, damit du beim nächsten Lauf weißt, wohin.
 
@@ -85,34 +86,3 @@ Zeig mir dann eine kurze Übersicht, was jetzt steht: Agent installiert, Apify j
 Erst danach: Sag mir, dass ich Claude Code einmal neu starten soll, und wie ich das System ab dann benutze: "Leads für [Branche] in [Region]" für die Suche, "wen muss ich nachfassen" für den Stand, und einfach erzählen was passiert ist ("hab mit X telefoniert, Rückruf Dienstag"), damit das CRM gepflegt wird.
 
 Wenn ein Schritt fehlschlägt, zeig mir die genaue Fehlermeldung, statt es als erledigt zu melden.
-
----
-
-# Zusatz: nur wenn du das Agentic OS nutzt
-
-Dann bekommst du deine Leads nicht nur als Datei, sondern als **eigenen Tab im
-Cockpit**: Firmen links, Steckbrief und Kontaktdaten rechts, Status per Klick,
-Website und LinkedIn direkt anklickbar.
-
-Der Tab wird hier eingebaut, du musst auf kein Update warten. Was du brauchst:
-**Node.js** (nodejs.org, LTS-Version) und etwa fünf Minuten. Beim letzten Schritt
-lädt Obsidian das Plugin neu und schließt dabei offene Terminals im Cockpit.
-
-Kopier diesen Block **zusätzlich** in dieselbe Claude-Code-Session, nachdem der
-Prompt oben durchgelaufen ist.
-
----
-
-Ich nutze das Agentic OS und will meine Leads dort als eigenen Tab sehen.
-
-Im Repo, das du vorhin geklont hast, liegt `agentic-os-tab/` mit den drei Dateien und einer Anleitung: `agentic-os-tab/EINBAU.md`. **Lies die Anleitung komplett und arbeite sie ab.** Sie beschreibt, welche vier Stellen in `src/App.tsx` zu ändern sind, wie geprüft wird und wie das Ergebnis in mein Vault kommt.
-
-Drei Dinge, auf die ich Wert lege:
-
-1. **Prüf zuerst die Voraussetzungen**, bevor du irgendetwas kopierst: Node vorhanden, mein Vault gefunden (rat den Pfad nicht, schau in `~/Library/Application Support/obsidian/obsidian.json` und frag mich, wenn es mehrere gibt), und ob der Tab vielleicht schon drin ist.
-2. **Der Versionsabgleich aus der Anleitung ist Pflicht.** Ist mein Plugin im Vault neuer als der Quellcode auf GitHub, brich ab und sag es mir - ich will keine Tabs verlieren, um einen dazuzubekommen.
-3. **Sicher mein altes `main.js` und `styles.css`**, bevor du sie ersetzt. Geht etwas schief, spielst du die Sicherung zurück, statt mich mit einem kaputten Cockpit sitzen zu lassen.
-
-Sag mir vor dem letzten Schritt Bescheid, dass Obsidian gleich neu lädt und offene Cockpit-Terminals dabei geschlossen werden - auch deins, falls du in einem läufst.
-
-Danach: Leg `~/.skaile/data/leads/` an, trag in `LEAD-SETUP.md` ein, dass meine Leads dorthin gehören (ein Unterordner je Kampagne), und erklär mir den Tab in drei Sätzen.

@@ -1,0 +1,46 @@
+filters:
+  and:
+    - file.inFolder("leads")
+    - 'file.ext == "md"'
+    - 'firma != ""'
+
+formulas:
+  tage_bis_followup: 'if(followup, (date(followup) - today()).days, "")'
+
+properties:
+  firma:
+    displayName: Firma
+  formula.tage_bis_followup:
+    displayName: "Tage bis Follow-up"
+
+views:
+  - type: table
+    name: "Offen"
+    filters:
+      and:
+        - 'status != "gewonnen"'
+        - 'status != "verloren"'
+    order:
+      - firma
+      - status
+      - score
+      - followup
+      - formula.tage_bis_followup
+      - ort
+      - ansprechpartner
+      - telefon
+      - mail
+      - website
+  - type: table
+    name: "Alle"
+    order:
+      - firma
+      - status
+      - score
+      - followup
+      - branche
+      - ort
+      - quelle
+    groupBy:
+      property: status
+      direction: ASC

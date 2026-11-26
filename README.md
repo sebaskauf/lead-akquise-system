@@ -143,19 +143,20 @@ python3 -m venv .venv-scrapling && .venv-scrapling/bin/pip install "scrapling[al
 
 Ohne Scrapling läuft alles genauso, nur langsamer und ohne JavaScript-Inhalte. Der Setup-Prompt fragt dich danach und richtet es auf Wunsch ein.
 
-## Mit Agentic OS: eigener Tab im Cockpit
+## Mit der Kommandozentrale (Agentic OS)
 
-Nutzt du das Agentic OS aus der Academy, bekommst du deine Leads nicht nur als
-Datei, sondern als **LEADS-Tab**: Firmen links mit Score und Status, rechts der
-Steckbrief - was die Firma macht, wo sie sitzt, wer ansprechbar ist. Status per
-Klick, Firmenname öffnet die Website, Adresse öffnet die Karte.
+Arbeitest du in der Kommandozentrale, ist dein Arbeitsordner dein Obsidian-Vault.
+Die Leads landen dann als Notizen in `leads/`, und das Setup legt dort
+`Leads.base` an (Vorlage in [`vorlagen/`](vorlagen/)): eine Tabelle in Obsidian mit
+Firma, Status, Score und Follow-up, Status direkt in der Tabelle änderbar.
+Einen eigenen LEADS-Reiter gibt es in der Kommandozentrale nicht, und am Plugin
+wird nichts eingebaut. Den Agenten startest du dort über „Neuer Chat“.
 
-Der Tab liegt in [`agentic-os-tab/`](agentic-os-tab/) und wird beim Setup
-eingebaut, du musst auf kein Plugin-Update warten. Dafür brauchst du Node.js.
-Der zweite Block in [SETUP-PROMPT.md](SETUP-PROMPT.md) erledigt das.
-
-Ohne Agentic OS bekommst du dieselben Daten als `leads.csv`, die sich direkt in
+Ohne Obsidian bekommst du dieselben Daten als `leads.csv`, die sich direkt in
 Excel oder Numbers öffnen lässt.
+
+Der alte LEADS-Reiter für die Terminal-Fassung liegt noch in
+[`agentic-os-tab/`](agentic-os-tab/), wird aber nicht mehr eingebaut.
 
 ## Voraussetzungen
 
