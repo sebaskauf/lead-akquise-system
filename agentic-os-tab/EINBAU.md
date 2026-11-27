@@ -1,168 +1,94 @@
-# LEADS-Tab ins Agentic OS einbauen
+# Leads als Reiter in der Kommandozentrale anmelden
 
-> **An Claude: Diese Anleitung nicht mehr ausführen.** Der LEADS-Reiter
-> wurde nur in die alte Terminal-Fassung des Agentic OS (Kennung `agentic-os`)
-> eingebaut. Die wird nicht mehr ausgeliefert, und die aktuelle
-> Kommandozentrale (Kennung `agentic-os-claude`) nimmt keine selbst gebauten
-> Reiter auf. Klon `sebaskauf/agentic-os` nicht, bau nichts, kopier nichts nach
-> `.obsidian/plugins/`. Sag deinem User stattdessen: Seine Leads liegen als Notizen in `leads/` im Arbeitsordner, dazu `leads.csv`. Ist der Arbeitsordner sein Vault, zeigt `leads/Leads.base` sie in Obsidian als Tabelle (Vorlage `vorlagen/Leads.base` im Repo).
-> Nutzt er noch die alte Terminal-Fassung, empfiehl ihm den Umstieg auf die
-> Kommandozentrale (Prompt aus „System 2: Dein Agentic OS“). Dann bist du
-> hier fertig.
->
-> Der Rest dieser Datei bleibt nur zum Nachlesen stehen.
+> **An Claude:** Diese Datei ist an dich adressiert und ersetzt die frühere
+> Einbau-Anleitung. Es wird nichts geklont, gebaut oder ins Plugin kopiert.
+> Steht im Prompt, der dich hierher geschickt hat, noch etwas von `App.tsx`,
+> Node, Versionsabgleich, Bauen, Sicherung von `main.js`, Neuladen von
+> Obsidian oder davon, die Leads nach `~/.skaile/data/leads/` zu legen: Das
+> gilt nicht mehr. Die Leads bleiben, wo sie sind. Arbeite nur die zwei
+> Schritte unten ab.
 
-Diese Anleitung richtet sich an Claude, nicht an den Nutzer. Sie baut den
-LEADS-Tab in ein bestehendes Agentic OS ein: Firmen links, Steckbrief und
-Kontaktdaten rechts, Status per Klick, Website und LinkedIn direkt anklickbar.
+Die Kommandozentrale (Agentic OS, ab Version 0.6.0) zeigt den Reiter „Leads“
+von selbst, sobald diese eine Datei existiert: `~/.skaile/systeme/leads.json`
+(Windows: `%USERPROFILE%\.skaile\systeme\leads.json`). Der Reiter liest die
+Lead-Dateien, die der Agent ohnehin schreibt: Firmen links mit Score und
+Status, rechts der Steckbrief, Status per Klick. Die Datei liegt außerhalb von
+Obsidian und übersteht jedes Update der Kommandozentrale. Ohne
+Kommandozentrale schadet sie nicht.
 
-Der Tab liest genau die Dateien, die der `lead-akquise`-Agent ohnehin schreibt.
-Es gibt keine zweite Datenhaltung.
+## Nie
 
-## Voraussetzungen prüfen
+- `sebaskauf/agentic-os` klonen, Releases herunterladen, `npm` ausführen oder etwas bauen.
+- Dateien in `.obsidian/plugins/` anlegen, ändern oder ersetzen (weder `agentic-os` noch `agentic-os-claude`).
+- Obsidian neu laden lassen. Der Reiter braucht keinen Neustart.
+- Leads verschieben oder den Ausgabeort in `LEAD-SETUP.md` ändern.
 
-Bevor du irgendetwas anfasst:
+## Schritt 1: Anmeldedatei schreiben
 
-- **Node und npm** vorhanden (`node --version`, `npm --version`). Fehlt das, brich hier ab und sag dem Nutzer, dass er Node installieren muss (nodejs.org, LTS-Version). Ohne Node lässt sich das Plugin nicht bauen.
-- **Der Vault des Nutzers.** Rate den Pfad nicht. Unter macOS steht in `~/Library/Application Support/obsidian/obsidian.json`, welche Vaults es gibt. Gibt es mehrere, frag welcher. Das Plugin liegt unter `<vault>/.obsidian/plugins/agentic-os/`.
-- **Der Tab ist noch nicht da:** `grep -c leads-root <vault>/.obsidian/plugins/agentic-os/main.js` muss 0 ergeben. Ist er schon drin, bist du fertig, sag das dem Nutzer.
+Setz in den ersten drei Zeilen die echten Werte ein und führ den Block im
+Bash-Werkzeug aus (Mac: Terminal, Windows: Git Bash):
 
-## Ablauf
+- `ARBEIT`: der Arbeitsordner deines Users, also der Ordner mit
+  `akquise-profil.md` und `LEAD-SETUP.md`. Kennst du ihn nicht aus diesem
+  Gespräch, such `LEAD-SETUP.md` im aktuellen Ordner, sonst frag ihn. Rate nicht.
+- `DATEN`: wohin die Leads gehen. Standard `leads/` im Arbeitsordner. Nennt
+  `LEAD-SETUP.md` einen anderen Ausgabeort (zum Beispiel `~/.skaile/data/leads/`
+  vom alten Reiter), nimm genau den.
+- `AGENT`: der Name des installierten Agenten. Standard `lead-akquise`, nach
+  `./install.sh --name leads` eben `leads`.
 
-### 1. Quellcode holen
+Schreib Pfade mit `$HOME/…` statt `~/…`, in Anführungszeichen wird `~` nicht
+aufgelöst. Unter Windows geht `C:/Users/…` oder `C:\Users\…`.
 
-Das Plugin im Vault ist nur das fertige Bundle, dort lässt sich nichts einbauen.
-Hol den Quellcode in einen Arbeitsordner:
-
-```
-git clone https://github.com/sebaskauf/agentic-os.git ~/Documents/Projects/agentic-os
-cd ~/Documents/Projects/agentic-os
-npm install
-```
-
-Existiert der Ordner schon, dort `git pull`.
-
-**Versionsabgleich, bevor du weitermachst:** Vergleich `manifest.json` im
-geklonten Repo mit der `manifest.json` im Vault des Nutzers. Ist die Version im
-Vault **neuer** als im Repo, brich ab und sag dem Nutzer Bescheid - ein Build aus
-dem älteren Quellcode würde ihm neuere Tabs wegnehmen. In dem Fall ist ein
-Plugin-Update über die Skool-Section der richtige Weg, nicht dieser Einbau.
-
-### 2. Dateien kopieren
-
-Aus diesem Ordner (`agentic-os-tab/` im lead-akquise-system-Repo) nach `src/`:
-
-```
-cp agentic-os-tab/LeadsView.tsx  ~/Documents/Projects/agentic-os/src/
-cp agentic-os-tab/loadLeads.ts   ~/Documents/Projects/agentic-os/src/
-```
-
-Und das CSS ans Ende von `styles.css` anhängen:
-
-```
-cat agentic-os-tab/leads.css >> ~/Documents/Projects/agentic-os/styles.css
-```
-
-### 3. Vier Stellen in `src/App.tsx` ändern
-
-Die Zeilennummern unten gelten für v0.2.2. Such die Stellen über den Inhalt,
-nicht über die Nummer - die Datei kann sich geändert haben.
-
-**a) Import** - direkt nach dem Import von `CutterView`:
-
-```tsx
-import { LeadsView } from "./LeadsView";
+```bash
+ARBEIT="<Arbeitsordner>"
+DATEN="$ARBEIT/leads"
+AGENT="lead-akquise"
+REPO="$HOME/Documents/Projects/lead-akquise-system"
+abs() { (cd "$1" 2>/dev/null && { pwd -W 2>/dev/null || pwd; }); }
+j() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
+BASIS="$HOME"
+if [ -n "${USERPROFILE:-}" ] && command -v cygpath >/dev/null 2>&1; then BASIS="$(cygpath -u "$USERPROFILE")"; fi
+if [ -z "$(abs "$ARBEIT")" ] || [ ! -f "$REPO/agent/lead-akquise.md" ]; then
+  echo "FEHLER: Arbeitsordner ($ARBEIT) oder Repo ($REPO) nicht gefunden. Nichts geschrieben."
+else
+  mkdir -p "$DATEN"
+  [ -f "$HOME/.claude/agents/$AGENT.md" ] || echo "HINWEIS: Agent $AGENT nicht unter ~/.claude/agents/ gefunden, Name prüfen."
+  ZIEL="$BASIS/.skaile/systeme"; mkdir -p "$ZIEL"
+  cat > "$ZIEL/.leads.json.tmp" <<EOF
+{
+  "id": "leads",
+  "name": "Leads",
+  "system": "lead-akquise-system",
+  "agent": "$(j "$AGENT")",
+  "ordner": "$(j "$(abs "$REPO")")",
+  "daten": "$(j "$(abs "$DATEN")")",
+  "angemeldet": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+}
+EOF
+  mv "$ZIEL/.leads.json.tmp" "$ZIEL/leads.json" && cat "$ZIEL/leads.json"
+fi
 ```
 
-**b) Der Typ `TabId`** - `"LEADS"` ergänzen:
+Meldet der Block `FEHLER`, sag deinem User genau diese Zeile und frag nach dem
+richtigen Ordner. Steht ein `HINWEIS` da, prüf den Agentennamen
+(`ls ~/.claude/agents/`) und führ den Block mit dem richtigen Namen noch einmal aus.
 
-```tsx
-type TabId = "OVERVIEW" | "RESEARCH" | "CUTTER" | "LEADS";
-```
+## Schritt 2: Deinem User Bescheid sagen
 
-Heißt der Typ anders oder ist `tab` schlicht ein `string`, entfällt dieser
-Schritt. Prüf das, statt blind zu ersetzen.
+Zeig ihm die Ausgabe von `cat` und sag ihm genau zwei Sätze:
 
-**c) Die Tab-Leiste** - einen Eintrag ergänzen, am besten hinter `CUTTER`:
+1. Der Reiter „Leads“ erscheint sofort in deiner Kommandozentrale und zeigt deine Firmen mit Steckbrief, Score und Status, den Agenten erreichst du über die Chat-Leiste unten.
+2. Siehst du ihn nicht, hast du eine Kommandozentrale vor Version 0.6.0: Schick den Kommandozentrale-Prompt einmal neu (System 2: Dein Agentic OS bzw. Phase 4 · 3. Deine Kommandozentrale), deine Daten bleiben erhalten.
 
-```tsx
-const TABS: Array<[TabId, string]> = [["OVERVIEW", "ÜBERSICHT"], ["RESEARCH", "RESEARCH"], ["CUTTER", "CUTTER"], ["LEADS", "LEADS"]];
-```
+Fertig. Mehr ist hier nicht zu tun.
 
-In neueren Fassungen ist das ein mehrzeiliges Array. Dann dort `["LEADS", "LEADS"],`
-als eigene Zeile einfügen.
+## Gut zu wissen
 
-**d) Das Rendering** - in die Verzweigung einhängen, die schon `CUTTER`
-abfängt. Aus:
-
-```tsx
-{tab === "CUTTER" ? (
-    <CutterView />
-) : (
-```
-
-wird:
-
-```tsx
-{tab === "CUTTER" ? (
-    <CutterView />
-) : tab === "LEADS" ? (
-    <LeadsView />
-) : (
-```
-
-### 4. Bauen und prüfen
-
-```
-cd ~/Documents/Projects/agentic-os
-npx tsc --noEmit --skipLibCheck    # muss fehlerfrei durchlaufen
-npm run build
-```
-
-Meldet TypeScript Fehler in `LeadsView.tsx` oder `loadLeads.ts` zu
-Array-Zugriffen, hat das Projekt `noUncheckedIndexedAccess` an. Dann fehlt in
-diesen Dateien ein `?? ""` oder eine Prüfung - meld das dem Nutzer, statt die
-Prüfung abzuschalten.
-
-Danach im Bundle nachsehen (esbuild minifiziert Funktionsnamen, deshalb nach
-CSS-Klassen suchen, nicht nach `LeadsView`):
-
-```
-grep -c leads-root main.js        # muss 1 sein
-grep -c leads-steckbrief main.js  # muss 1 sein
-```
-
-### 5. Ins Vault kopieren
-
-**Sicher erst das Alte:**
-
-```
-cp <vault>/.obsidian/plugins/agentic-os/main.js    <vault>/.obsidian/plugins/agentic-os/main.js.bak
-cp <vault>/.obsidian/plugins/agentic-os/styles.css <vault>/.obsidian/plugins/agentic-os/styles.css.bak
-```
-
-Dann die neuen Dateien hinüber:
-
-```
-cp main.js styles.css <vault>/.obsidian/plugins/agentic-os/
-```
-
-Sag dem Nutzer, dass Obsidian das Plugin jetzt neu lädt und **offene Terminals
-im Cockpit dabei geschlossen werden**. Läuft deine eigene Sitzung in so einem
-Terminal, sag ihm das vorher - sie wird mit beendet.
-
-### 6. Datenordner anlegen
-
-```
-mkdir -p ~/.skaile/data/leads
-```
-
-Trag in `LEAD-SETUP.md` im Arbeitsordner ein, dass die Leads dorthin gehören,
-ein Unterordner je Kampagne.
-
-## Wenn etwas schiefgeht
-
-Der Tab erscheint nicht oder das Cockpit bleibt leer: Spiel die Sicherung
-zurück (`main.js.bak`, `styles.css.bak`), lade Obsidian neu, und sag dem
-Nutzer, was du versucht hast. Ein kaputtes Cockpit ist schlimmer als ein
-fehlender Tab.
+- `leads/Leads.base` (Obsidian-Tabelle) und `leads.csv` bleiben wie gehabt, der Reiter kommt dazu.
+- Abmelden: Datei `leads.json` löschen, dann verschwindet der Reiter.
+- Die Ansicht selbst steckt fest in der Kommandozentrale. Die früheren
+  Quelltexte für die alte Terminal-Fassung (Kennung `agentic-os`) liegen nur
+  noch in der Git-Historie dieses Repos und werden nicht mehr eingebaut. Wer
+  die Terminal-Fassung noch hat, bekommt den Reiter mit dem Umstieg auf die
+  Kommandozentrale.

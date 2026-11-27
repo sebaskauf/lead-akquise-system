@@ -145,18 +145,22 @@ Ohne Scrapling läuft alles genauso, nur langsamer und ohne JavaScript-Inhalte. 
 
 ## Mit der Kommandozentrale (Agentic OS)
 
-Arbeitest du in der Kommandozentrale, ist dein Arbeitsordner dein Obsidian-Vault.
-Die Leads landen dann als Notizen in `leads/`, und das Setup legt dort
-`Leads.base` an (Vorlage in [`vorlagen/`](vorlagen/)): eine Tabelle in Obsidian mit
-Firma, Status, Score und Follow-up, Status direkt in der Tabelle änderbar.
-Einen eigenen LEADS-Reiter gibt es in der Kommandozentrale nicht, und am Plugin
-wird nichts eingebaut. Den Agenten startest du dort über „Neuer Chat“.
+Nutzt du die Kommandozentrale (ab Version 0.6.0), bekommst du dort den Reiter
+**Leads**: Firmen links mit Score und Status, rechts der Steckbrief, was die
+Firma macht, wo sie sitzt, wer ansprechbar ist. Status per Klick, den Agenten
+erreichst du über die Chat-Leiste unten.
 
-Ohne Obsidian bekommst du dieselben Daten als `leads.csv`, die sich direkt in
-Excel oder Numbers öffnen lässt.
+Dafür legt das Setup nur eine kleine Anmeldedatei an
+(`~/.skaile/systeme/leads.json`), die auf deinen `leads/`-Ordner zeigt. Am
+Plugin wird nichts eingebaut, und die Anmeldung übersteht jedes Update der
+Kommandozentrale. Was Claude dafür tut, steht in
+[`agentic-os-tab/EINBAU.md`](agentic-os-tab/EINBAU.md).
 
-Der alte LEADS-Reiter für die Terminal-Fassung liegt noch in
-[`agentic-os-tab/`](agentic-os-tab/), wird aber nicht mehr eingebaut.
+Ist dein Arbeitsordner ein Obsidian-Vault, legt das Setup zusätzlich
+`leads/Leads.base` an (Vorlage in [`vorlagen/`](vorlagen/)): eine Tabelle in
+Obsidian mit Firma, Status, Score und Follow-up. Ohne Obsidian bekommst du
+dieselben Daten als `leads.csv`, die sich direkt in Excel oder Numbers öffnen
+lässt.
 
 ## Voraussetzungen
 

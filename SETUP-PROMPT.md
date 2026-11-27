@@ -67,11 +67,13 @@ Schreib die Antworten als `akquise-profil.md` in meinen Arbeitsordner. **Sichere
 SCHRITT 6 - WOHIN DIE LEADS SOLLEN
 Die Leads kommen in `leads/` in meinem Arbeitsordner, je Firma eine Markdown-Datei. Frag mich dazu nichts, es gibt nur diesen einen Ort. Zusätzlich schreibst du nach jedem Lauf eine `leads.csv`, die ich direkt in Excel oder Numbers öffnen kann - mit Semikolon als Trennzeichen und BOM am Anfang, sonst zerlegt Excel die Umlaute. Spalten in dieser Reihenfolge: Firma, Was sie machen, Ort, Adresse, Branche, Mitarbeiter, Ansprechpartner, Position, Telefon, Mail, Website, LinkedIn, Status, Score, Follow-up, Quelle, Signale.
 
-Ist mein Arbeitsordner ein Obsidian-Vault (direkt darin liegt ein Ordner `.obsidian`), zum Beispiel weil ich in der Kommandozentrale (Agentic OS) arbeite: Kopier `vorlagen/Leads.base` aus dem Repo nach `leads/Leads.base`, wenn dort noch keine liegt. Dann sehe ich meine Leads in Obsidian als Tabelle mit Status und Follow-up. Am Agentic-OS-Plugin änderst du nichts, einen eigenen LEADS-Reiter gibt es nicht.
+Ist mein Arbeitsordner ein Obsidian-Vault (direkt darin liegt ein Ordner `.obsidian`), zum Beispiel weil ich in der Kommandozentrale (Agentic OS) arbeite: Kopier `vorlagen/Leads.base` aus dem Repo nach `leads/Leads.base`, wenn dort noch keine liegt. Dann sehe ich meine Leads in Obsidian als Tabelle mit Status und Follow-up.
 
 Gibt es schon eine `LEAD-SETUP.md` mit einem anderen Ausgabeort (zum Beispiel `~/.skaile/data/leads/` vom alten LEADS-Reiter), lass ihn stehen und sag es mir in einem Satz.
 
 Halt das Ergebnis in `LEAD-SETUP.md` fest, damit du beim nächsten Lauf weißt, wohin.
+
+Melde das System danach für die Kommandozentrale (Agentic OS) an: Lies `agentic-os-tab/EINBAU.md` im Repo und arbeite sie ab. Das ist nur eine kleine Datei in meinem Benutzerordner, am Plugin änderst du nichts. Dann zeigt die Kommandozentrale den Reiter „Leads“ mit meinen Firmen, Steckbrief und Status per Klick. Ohne Kommandozentrale schadet die Datei nicht.
 
 SCHRITT 7 - BEWEIS
 Mach einen Mini-Lauf über 10 Betriebe aus meiner Branche und Region:
@@ -84,7 +86,7 @@ Mach einen Mini-Lauf über 10 Betriebe aus meiner Branche und Region:
 
 **Schlägt der Lauf fehl** (Token falsch, Guthaben leer, Actor verweigert), zeig mir die genaue Fehlermeldung und was ich tun muss. Setz das Setup dann auf `setup: fertig` und sag mir, dass nur der Beweislauf offen ist - blockier mich nicht mit einem Setup, das nie fertig wird.
 
-Zeig mir dann eine kurze Übersicht, was jetzt steht: Agent installiert, Apify ja/nein, Scrapling ja/nein, Firecrawl ja/nein, Profil geschrieben, Ausgabeort. Und was davon noch offen ist.
+Zeig mir dann eine kurze Übersicht, was jetzt steht: Agent installiert, Apify ja/nein, Scrapling ja/nein, Firecrawl ja/nein, Profil geschrieben, Ausgabeort, Reiter angemeldet. Und was davon noch offen ist.
 
 Erst danach: Sag mir, dass ich Claude Code einmal neu starten soll, und wie ich das System ab dann benutze: "Leads für [Branche] in [Region]" für die Suche, "wen muss ich nachfassen" für den Stand, und einfach erzählen was passiert ist ("hab mit X telefoniert, Rückruf Dienstag"), damit das CRM gepflegt wird.
 
