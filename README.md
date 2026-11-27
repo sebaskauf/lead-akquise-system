@@ -147,8 +147,8 @@ Ohne Scrapling läuft alles genauso, nur langsamer und ohne JavaScript-Inhalte. 
 
 Nutzt du die Kommandozentrale (ab Version 0.6.0), bekommst du dort den Reiter
 **Leads**: Firmen links mit Score und Status, rechts der Steckbrief, was die
-Firma macht, wo sie sitzt, wer ansprechbar ist. Status per Klick, den Agenten
-erreichst du über die Chat-Leiste unten.
+Firma macht, wo sie sitzt, wer ansprechbar ist. Status per Klick. Neue Suchen
+startest du wie gewohnt im Chat, zum Beispiel „Leads für Elektriker in Hamburg“.
 
 Dafür legt das Setup nur eine kleine Anmeldedatei an
 (`~/.skaile/systeme/leads.json`), die auf deinen `leads/`-Ordner zeigt. Am

@@ -78,7 +78,7 @@ richtigen Ordner. Steht ein `HINWEIS` da, prüf den Agentennamen
 
 Zeig ihm die Ausgabe von `cat` und sag ihm genau zwei Sätze:
 
-1. Der Reiter „Leads“ erscheint sofort in deiner Kommandozentrale und zeigt deine Firmen mit Steckbrief, Score und Status, den Agenten erreichst du über die Chat-Leiste unten.
+1. Der Reiter „Leads“ erscheint sofort in deiner Kommandozentrale und zeigt deine Firmen mit Steckbrief, Score und Status, neue Suchen startest du wie gewohnt im Chat (zum Beispiel „Leads für Elektriker in Hamburg“).
 2. Siehst du ihn nicht, hast du eine Kommandozentrale vor Version 0.6.0: Schick den Kommandozentrale-Prompt einmal neu (System 2: Dein Agentic OS bzw. Phase 4 · 3. Deine Kommandozentrale), deine Daten bleiben erhalten.
 
 Fertig. Mehr ist hier nicht zu tun.
