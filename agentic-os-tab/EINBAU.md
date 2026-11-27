@@ -66,7 +66,7 @@ else
   "angemeldet": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 }
 EOF
-  mv "$ZIEL/.leads.json.tmp" "$ZIEL/leads.json" && cat "$ZIEL/leads.json"
+  mv "$ZIEL/.leads.json.tmp" "$ZIEL/leads.json" && cat "$ZIEL/leads.json" && echo "OK: Der Reiter „Leads“ erscheint sofort in der Kommandozentrale (ab Version 0.6.0), ohne Neustart von Obsidian oder Claude Code."
 fi
 ```
 
@@ -80,6 +80,8 @@ Zeig ihm die Ausgabe von `cat` und sag ihm genau zwei Sätze:
 
 1. Der Reiter „Leads“ erscheint sofort in deiner Kommandozentrale und zeigt deine Firmen mit Steckbrief, Score und Status, neue Suchen startest du wie gewohnt im Chat (zum Beispiel „Leads für Elektriker in Hamburg“).
 2. Siehst du ihn nicht, hast du eine Kommandozentrale vor Version 0.6.0: Schick den Kommandozentrale-Prompt einmal neu (System 2: Dein Agentic OS bzw. Phase 4 · 3. Deine Kommandozentrale), deine Daten bleiben erhalten.
+
+Geht das Setup danach weiter, gehören beide Sätze auch in deine Schlussübersicht. Sag nie, der Reiter in der Kommandozentrale erscheine erst nach einem Neustart: Er braucht keinen, weder von Obsidian noch von Claude Code.
 
 Fertig. Mehr ist hier nicht zu tun.
 
